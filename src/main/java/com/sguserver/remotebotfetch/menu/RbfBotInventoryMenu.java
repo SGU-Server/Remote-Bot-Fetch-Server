@@ -86,6 +86,11 @@ public final class RbfBotInventoryMenu extends InventoryMenu {
             bot == null ? this.viewer : bot);
     }
 
+    @Nullable
+    EntityPlayerMPFake getBot() {
+        return this.bot;
+    }
+
     @Override
     public MenuType<?> getType() {
         // Report a built-in menu type so players without the client mod can still join the server:
@@ -314,22 +319,18 @@ public final class RbfBotInventoryMenu extends InventoryMenu {
             super.removed(player);
             return;
         }
-        try {
-            // Restore the cursor before logout saves the inventory or death drops it.
-            ItemStack carried = this.getCarried();
-            this.setCarried(ItemStack.EMPTY);
-            //#if MC>=260300
-            player.getInventory().placeItemBackInInventory(carried, net.minecraft.util.Prediction.SERVER_ONLY);
-            //#else
-            //$$ player.getInventory().placeItemBackInInventory(carried);
-            //#endif
-            super.removed(player);
-            if (!this.stillValid(player) && !serverPlayer.hasDisconnected()) {
-                new MessageComponent("rbfBotInventory.closed", this.bot.getName().getString())
-                    .sendSystemMessage(serverPlayer);
-            }
-        } finally {
-            BotInventorySessions.release(this.bot, this);
+        // Restore the cursor before logout saves the inventory or death drops it.
+        ItemStack carried = this.getCarried();
+        this.setCarried(ItemStack.EMPTY);
+        //#if MC>=260300
+        player.getInventory().placeItemBackInInventory(carried, net.minecraft.util.Prediction.SERVER_ONLY);
+        //#else
+        //$$ player.getInventory().placeItemBackInInventory(carried);
+        //#endif
+        super.removed(player);
+        if (!this.stillValid(player) && !serverPlayer.hasDisconnected()) {
+            new MessageComponent("rbfBotInventory.closed", this.bot.getName().getString())
+                .sendSystemMessage(serverPlayer);
         }
     }
 }

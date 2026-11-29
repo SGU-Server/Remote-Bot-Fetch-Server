@@ -26,7 +26,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import com.sguserver.remotebotfetch.Mod;
 import com.sguserver.remotebotfetch.menu.BotInventorySessions;
 import com.sguserver.remotebotfetch.menu.RbfBotInventoryMenu;
 
@@ -38,8 +37,6 @@ public abstract class BotInventoryOpenMixin {
             || (Object)this != viewer.containerMenu || !((Object)this instanceof InventoryMenu)) {
             return;
         }
-        Mod.LOGGER.info("[RBF] bot inventory button pressed by {} (menu {}, container {})",
-            viewer.getName().getString(), this.getClass().getSimpleName(), viewer.containerMenu.containerId);
         BotInventorySessions.openFromInventory(viewer);
         cir.setReturnValue(false);
     }
