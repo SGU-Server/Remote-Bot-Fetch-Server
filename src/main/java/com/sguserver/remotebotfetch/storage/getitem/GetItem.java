@@ -39,6 +39,7 @@ import net.minecraft.world.phys.Vec3;
 import carpet.patches.EntityPlayerMPFake;
 
 import com.sguserver.remotebotfetch.bot.FakePlayerSpawner;
+import com.sguserver.remotebotfetch.bot.FetchBotRegistry;
 import com.sguserver.remotebotfetch.lib.ChatEventCompat;
 import com.sguserver.remotebotfetch.lib.MessageComponent;
 import com.sguserver.remotebotfetch.lib.NameRateLimiter;
@@ -68,6 +69,7 @@ public class GetItem {
     }
 
     public static MessageComponent buildBotResultLine(String botName, Item item, int got) {
+        FetchBotRegistry.expect(botName);
         String spawnCommand = "/player " + botName + " spawn";
         String killCommand = "/player " + botName + " kill";
         String inventoryCommand = "/player " + botName + " inventory";
