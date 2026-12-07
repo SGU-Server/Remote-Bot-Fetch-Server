@@ -35,6 +35,7 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.context.CommandContext;
 
 import com.sguserver.remotebotfetch.Mod;
+import com.sguserver.remotebotfetch.bot.FetchBotRegistry;
 import com.sguserver.remotebotfetch.lib.AsyncTasks;
 import com.sguserver.remotebotfetch.lib.MessageComponent;
 import com.sguserver.remotebotfetch.lib.NameRateLimiter;
@@ -158,6 +159,7 @@ public final class CommandGetItem implements BaseCommandWithContext {
 
         for (Map.Entry<String, Map<Item, Integer>> outer : result.entrySet()) {
             String name = outer.getKey();
+            FetchBotRegistry.expect(name);
             for (Map.Entry<Item, Integer> inner : outer.getValue().entrySet()) {
                 Item item = inner.getKey();
                 int count = inner.getValue();

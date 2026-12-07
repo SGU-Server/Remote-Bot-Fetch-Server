@@ -30,6 +30,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 
 import com.sguserver.remotebotfetch.bot.FakePlayerSpawner;
+import com.sguserver.remotebotfetch.bot.FetchBotRegistry;
 
 import org.slf4j.Logger;
 
@@ -43,7 +44,7 @@ public class FakePlayerSilenceServerGamePacketListenerMixin {
 
     @Inject(method = "onDisconnect", at = @At("HEAD"))
     private void rbf$enterSilentDisconnect(DisconnectionDetails details, CallbackInfo ci) {
-        if (FakePlayerSpawner.shouldSilencePlayer(player)) {
+        if (FakePlayerSpawner.shouldSilencePlayer(player) || FetchBotRegistry.isFetchBot(player)) {
             rbf$silentDisconnect = true;
             FakePlayerSpawner.enterSilenceScope();
         }
@@ -60,6 +61,6 @@ public class FakePlayerSilenceServerGamePacketListenerMixin {
     @WrapWithCondition(method = "onDisconnect", at = @org.spongepowered.asm.mixin.injection.At(value = "INVOKE",
         remap = false, target = "Lorg/slf4j/Logger;info(Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V"))
     private boolean rbf$silenceDisconnectLog(Logger instance, String format, Object first, Object second) {
-        return !FakePlayerSpawner.shouldSilencePlayer(player);
+        return !FakePlayerSpawner.shouldSilencePlayer(player) && !FetchBotRegistry.isFetchBot(player);
     }
 }
